@@ -119,9 +119,8 @@ class MultiProcessingHandler(logging.Handler):
         # have been stringified. Removes any chance of
         # unpickleable things inside and possibly reduces
         # message size sent over the pipe.
-        if record.args:
-            record.msg = record.msg % record.args
-            record.args = None
+        record.msg = record.getMessage()
+        record.args = None
         if record.exc_info:
             self.format(record)
             record.exc_info = None
